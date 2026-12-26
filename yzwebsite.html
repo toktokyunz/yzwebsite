@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yun Ze</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #141210;
+      background-image: radial-gradient(#2d2722 0.8px, transparent 0.8px);
+      background-size: 18px 18px;
+      color: #f4efe6;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 720px;
+      background: #1d1916;
+      border: 2px solid #e7dec8;
+      border-radius: 16px;
+      padding: 40px 36px;
+      box-shadow: 8px 8px 0px #e7dec8;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #f59e0b;
+      color: #141210;
+      border: 1.5px solid #e7dec8;
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4.2vw, 2.85rem);
+      line-height: 1.2;
+      font-weight: 700;
+      min-height: 2.4em;
+      color: #faf6ee;
+    }
+
+    .typer {
+      border-right: 3px solid #fbbf24;
+      padding-right: 5px;
+      animation: blink 0.85s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: #fbbf24; }
+      50% { border-color: transparent; }
+    }
+
+    .divider {
+      height: 1.5px;
+      background: #e7dec8;
+      opacity: 0.22;
+      margin: 26px 0 16px;
+    }
+
+    .caption {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #b8afa2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typer {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <span class="tag">Single Page</span>
+    <h1><span class="typer" id="yunZeTyper"></span></h1>
+    <div class="divider"></div>
+    <p class="caption">Yun Ze spotlight — single screen edition</p>
+  </main>
+
+  <script>
+    const typerEl = document.getElementById("yunZeTyper");
+    const ANCHOR_WORD = "Yun Ze";
+    const sentences = [
+      "Yun Ze is below 160cm in height. 🤏",
+      "Yun Ze is dark skinned. 🙆🏾‍♂️",
+      "Yun Ze loves to study art in school. 🎨",
+      "Yun Ze is bronze in Valorant. 🎮",
+      "Yun Ze is a proud gay atheist. 🏳️‍🌈"
+    ];
+
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    async function runTyper() {
+      let current = "";
+      let index = 0;
+
+      while (true) {
+        const target = sentences[index];
+        const keepLen = current.startsWith(ANCHOR_WORD) ? ANCHOR_WORD.length : 0;
+
+        while (current.length > keepLen) {
+          current = current.slice(0, -1);
+          typerEl.textContent = current;
+          await sleep(38);
+        }
+
+        for (let i = current.length; i < target.length; i++) {
+          current = target.slice(0, i + 1);
+          typerEl.textContent = current;
+          await sleep(65);
+        }
+
+        await sleep(1600);
+        index = (index + 1) % sentences.length;
+      }
+    }
+
+    runTyper();
+  </script>
+</body>
+</html>
